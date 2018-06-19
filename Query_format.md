@@ -37,37 +37,47 @@ Assuming the WSPORT has been enabled and API has the {APIVERSION: actionhandler}
 
 Request format:
 
-`{
+```
+{
     "type": "{request type}",
     "id": "{any string that will be returned with the response}",
     "data": {any data needed for the request type}
-}`
+}
+```
 
 Example:
 
-`{
+```
+{
     "type": "transaction",
     "id": "abc123",
     "data": "1234567890abcdef1234567890abcdef"
-}`
+}
+```
 
 Response format if successful:
 
-`{
+```
+{
     "id": "{the id that you send with the request}",
     "data": {response data}
-}`
+}
+```
 
 Response format if unsuccessful:
 
-`{
+```
+{
     "id": "{the id that you send with the request}",
     "error": "{A string with a description of the error}"
-}`
+}
+```
 
 Push format (if a push is done):
 
-`{
+```
+{
     "pushType": "{type}",
     "data": {push data}
-}`
+}
+```
