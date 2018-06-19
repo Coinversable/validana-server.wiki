@@ -32,13 +32,16 @@ Push type: None if the transaction did exist, "transaction" otherwise. (See belo
 
 Example request:
 
-`{
+```
+{
     "txId": "5e44b4b647709017f8541a618058914d"
-}`
+}
+```
 
 Example response (Note that the this is just sample data and does not have a valid signature):
 
-`{
+```
+{
     "id": "5e44b4b647709017f8541a618058914d",
     "contractHash": "fa8ee58a65d5b0a3ba1e79fd32981de4639ec543d0511ab6be8e5fa7ed3dc038",
     "payload": "{\"receiver\":\"1DeBrPno16P67xgUz5cfQeCLCwhjH58rZp\"}",
@@ -56,7 +59,8 @@ Example response (Note that the this is just sample data and does not have a val
     "message": "OK",
     "extra1": null,
     "extra2": null
-}`
+}
+```
 
 ### Get transaction status:
 Description: Get the status of a transaction.
@@ -73,9 +77,11 @@ Push type: None if the transaction did exist, "transaction" otherwise. (See belo
 
 Example request:
 
-`{
+```
+{
     "txId": "5e44b4b647709017f8541a618058914d"
-}`
+}
+```
 
 Example response: `"accepted"`
 
@@ -98,7 +104,8 @@ Response data (object array):
 
 Example response:
 
-`[
+```
+[
     {
         "type": "Something",
         "hash": "fa8ee58a65d5b0a3ba1e79fd32981de4639ec543d0511ab6be8e5fa7ed3dc038",
@@ -112,7 +119,8 @@ Example response:
             }
         }
     }
-]`
+]
+```
 
 ### Get time
 Description: Get the time of the latest block that has been processed.
@@ -169,7 +177,9 @@ Example transaction:
 
 Example request:
 
-`{
+```
+{
     "base64tx": "qwAAAAEdxLDgIndEkm7jMoq6+bIqAAAAAAAA8D97InJlY2VpdmVyIjoiMURlQnJQbm8xNlA2N3hnVXo1Y2ZRZUNMQ3doakg1OHJacCJ9VTt2sHOLppMpYINOdZEM54wr42EMzZdUSvJlgwZJSEcPW6Z0niCpVajSYuollqGsHsdLIi9Tkk7r47tpcvIrygLPzJpmpRv2yv0OdnDTyG0gJBqlnpmK+SyzDul1Do5IGw==",
     "createTs": 1519636250
-}`
+}
+```
