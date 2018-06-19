@@ -8,6 +8,7 @@
 ### Setup server using docker:
 * Use the database setup for the Node or Processor.
 * Download the Dockerfile file.
+* In case you want to target a specific version, rather then latest, modify the git clone command to point to a specific version.
 * Fill in the variables in the docker file. (Alternately you can provide them when starting the docker using `-e VARNAME=VALUE` flags.)
 * Run `docker build -f Dockerfile -t vserver .` where the server was downloaded.
 
