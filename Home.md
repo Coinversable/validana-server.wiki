@@ -1,0 +1,11 @@
+The Validana Server is responsible for communication with the Validana Client, which it does through websockets. It is also capable of adding new transaction to the blockchain and informing connected Clients of newly processed transactions.
+
+The Server should function for any Client, though the api and actionHandler can be extended to provide more functionality. See the README for how to do so.
+
+Shortcuts:
+* [Setup, Start & Shutdown](Setup)
+  * [Example config file](Config)
+* [Query format](Query_format)
+  * [Basic queries](Basic_queries)
+* [Design](https://www.draw.io/?chrome=0#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FCoinversable%2Fvalidana-server%2Fmaster%2FDesign.xml)
+  * [Request Sequence](https://www.draw.io/?chrome=0#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FCoinversable%2Fvalidana-server%2Fmaster%2FSequence.xml)
