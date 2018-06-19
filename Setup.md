@@ -13,7 +13,7 @@
 
 ### Setup server standalone:
 * Use the database setup for the Node or Processor.
-* Create a [config file]($22) for the server. (Alternately use environment variables.)
+* Create a [config file](Config) for the server. (Alternately use environment variables.)
 
 ## Starting:
 ### Start server using docker:
