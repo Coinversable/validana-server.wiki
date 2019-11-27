@@ -89,10 +89,10 @@ Description: Get a list of all smart contracts available for this blockchain inc
 
 Type: contracts
 
-Request data: none
+Request data: none | string (contract type)
 
 Response data (object array):
-* type (string): The type of contract, for example "Institution".
+* type (string): The type of contract, for example "Institution". If a contract type is provided in the request only contracts with that type are returned.
 * hash (string): Hex encoded hash of the contract.
 * version (string): The version of the contract.
 * description (string): A description of the contract
