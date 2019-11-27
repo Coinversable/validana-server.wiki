@@ -1,6 +1,6 @@
-See also: [Build-in Queries](Build_in_API_Queries)
+See also: [Build-in Queries](https://github.com/Coinversable/validana-server/wiki/Build-in-API-Queries)
 
-Once the server is setup and running you can query the Server for information. The Client already implemented the connection setup and all [Build-in Queries](Build_in_API_Queries), but if you wish to build your own client (as opposed to your own UI, which can be build around the client) you can do so.
+Once the server is setup and running you can query the Server for information. The Client already implemented the connection setup and all [Build-in Queries](https://github.com/Coinversable/validana-server/wiki/Build-in-API-Queries), but if you wish to build your own client (as opposed to your own UI, which can be build around the client) you can do so.
 
 ## Rest
 Assuming the RESTPORT has been enabled and API has the {APIVERSION: requesthandler} key you can query the server at the endpoint: `http://serverhost.com:RESTPORT/any/extension/that/you/want/APIVERSION` (or https if you have TLS enabled). Both GET and POST requests are supported. The following response codes can be expected, aside from custom status codes of specific queries:
