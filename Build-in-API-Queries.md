@@ -1,4 +1,4 @@
-The following basic queries are by default available for the Server. The Validana Client assumes these functions are available for some of its higher level functions and it is recommended that any extensions to the Server also support these functions.
+The following build-in queries are by default available for the Server. The Validana Client assumes these functions are available for some of its higher level functions and it is recommended that any extensions to the Server also support these functions, which can be added using addBasics(MyRequestHandler).
 
 ### Get transaction:
 Description: Get information about a transaction that has been done.
@@ -7,9 +7,11 @@ Type: transaction
 
 Request data (object):
 * txId (string): The hexadecimal id of the transaction you want to know about.
-* push (boolean | undefined): Whether you want to receive a push update once the transaction is available if (and only if) it is not currently available.
+* wait (boolean | undefined): Whether you want to wait with the response till the transaction is processed.
+* push (boolean | undefined): Whether you want to receive a push update once the transaction is available if (and only if) it is not currently available. If wait is set to true this will be ignored.
 
-Response data (object | undefined): None if the transaction does not exist, otherwise:
+
+Response data (object | undefined): None if the transaction does not exist and not using wait, otherwise:
 * id (string): The hexadecimal id of the transaction.
 * contractHash (string): The hexadecimal smart contract hash the transaction invoked.
 * payload (string): The payload the transaction to invoke the smart contract with.
@@ -25,8 +27,6 @@ Response data (object | undefined): None if the transaction does not exist, othe
 * thirdParty (string | null): The third party involved in the transaction or null if it has no third party or is invalid.
 * contractType (string | null): The name of the smart contract this transaction invoked or null of it is invalid. (Could also be along the lines of "Unknown contract" if it tries to invoke a non-existing contract.)
 * message (string): The message about how this transaction has been processed. "OK" in case the transaction has been processed successfully, or otherwise a description of what was wrong.
-* extra1 (string | null): Extra information the smart contract may have about this transaction or null if it is invalid or has no extra information.
-* extra2 (string | null): Extra information the smart contract may have about this transaction or null if it is invalid or has no extra information.
 
 Push type: None if the transaction did exist, "transaction" otherwise. (See below for push types.)
 
@@ -56,9 +56,7 @@ Example response (Note that the this is just sample data and does not have a val
     "receiver": "1DeBrPno16P67xgUz5cfQeCLCwhjH58rZp",
     "thirdParty": null
     "contractType": "Something",
-    "message": "OK",
-    "extra1": null,
-    "extra2": null
+    "message": "OK"
 }
 ```
 
@@ -69,7 +67,8 @@ Type: txStatus
 
 Request data (object):
 * txId (string | undefined): The hexadecimal id of the transaction you want to know about.
-* push (boolean| undefined): Whether you want to receive a push update once the transaction is available if (and only if) it is not currently available.
+* wait (boolean | undefined): Whether you want to wait with the response till the transaction is processed.
+* push (boolean| undefined): Whether you want to receive a push update once the transaction is available if (and only if) it is not currently available. If wait is set to true this will be ignored.
 
 Response data (string | None): The status of the transaction or none if the transaction does not exist or is not yet processed.
 
@@ -101,6 +100,7 @@ Response data (object array):
   * type (string): The type of field, for example "addr" or "int" or "bool".
   * desc (string): A (suggested) description for this key.
   * name (string): A (suggested) name for this key.
+* validanaVersion (number): The version of Validana this contract was created for.
 
 Example response:
 
@@ -110,14 +110,15 @@ Example response:
         "type": "Something",
         "hash": "fa8ee58a65d5b0a3ba1e79fd32981de4639ec543d0511ab6be8e5fa7ed3dc038",
         "version": "1.0",
-         "description": "Does something.",
+        "description": "Does something.",
         "template": {
             "receiver": {
                 "type": "addr",
                 "description": "The receiver of something.",
                 "name": "Receiver"
             }
-        }
+        },
+        "validanaVersion": 2
     }
 ]
 ```
@@ -150,6 +151,7 @@ Request data (object):
   * The signature: Should be an elliptic curve signature (using the secp256k1 curve) of the sha256 of the sha256 hash (yes, twice) of the above listed data except for the total length, prefixed with a unique string, in this case: (utf8): example, (hex): `6578616d706c65`. The signature should be formatted as 32 bytes r followed by 32 bytes s.
   * The publicKey: ECDSA public key in compressed form (33 bytes).
 * createTs (number | undefined): A timestamp at which this transaction was created (Unix timestamp in milliseconds). It is used to determine the order transactions are processed in.
+* wait (boolean | undefined): Whether to wait till the transaction is processed before returning. If set to true a 200 or 422 status code will be returned depending on success. Otherwise a 202 status code is returned.
 
 Response data: None
 
