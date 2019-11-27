@@ -6,13 +6,14 @@
 * (non-processor) See the [Validana Node](https://github.com/Coinversable/validana-node/wiki/Setup) for instructions.
 
 ### Setup server using docker:
+* Download and install docker.
 * Use the database setup for the Node or Processor.
 * Download the Dockerfile file.
-* In case you want to target a specific version, rather then latest, modify the git clone command to point to a specific version.
 * Fill in the variables in the docker file. (Alternately you can provide them when starting the docker using `-e VARNAME=VALUE` flags.)
 * Run `docker build -f Dockerfile -t vserver .` where the server was downloaded.
 
 ### Setup server standalone:
+* Download and install [node.js](https://nodejs.org/en/).
 * Use the database setup for the Node or Processor.
 * Create a [config file](Config) for the server. (Alternately use environment variables.)
 
@@ -32,4 +33,3 @@
 
 ### Shutdown server standalone:
 * Send a SIGINT for a graceful shutdown, send a SIGTERM for an attempted graceful shutdown, but a hard shutdown after 10 seconds, send a SIGKILL for an immediate shutdown.
-  * If the shutdown was not graceful it may be in the middle of processing a block, which won't be finished processing till it is started again.
