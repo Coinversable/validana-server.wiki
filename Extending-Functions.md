@@ -1,4 +1,4 @@
-The following classes and functions are available for extending the server:
+The following classes and functions are available for extending the server, in addition to those from [Validana Core](https://github.com/Coinversable/validana-core/wiki/Methods)
 
 ## RequestHandler
 * This object should be extended when creating a custom api. See [Extending Example](https://github.com/Coinversable/validana-server/wiki/Extending-Example#the-code).
