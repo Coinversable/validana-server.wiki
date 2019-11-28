@@ -1,6 +1,6 @@
 The Validana Server is responsible for communication with the [Validana Client](https://github.com/Coinversable/validana-client), which it does through websockets. It is also capable of adding new transaction to the blockchain and informing connected Clients of newly processed transactions.
 
-The Server should function for any Client, though the api and requestHandler can be extended to provide more functionality. See the [README](https://github.com/Coinversable/validana-server/blob/master/README.md) for how to do so.
+The Server should function for any Client, though the api and requestHandler can be extended to provide more functionality. See [Extending Example](https://github.com/Coinversable/validana-server/wiki/Extending-Example) and [Extending Functions](https://github.com/Coinversable/validana-server/wiki/Extending-Functions) for how to.
 
 Shortcuts:
 * [Setup, Start & Shutdown](Setup)
