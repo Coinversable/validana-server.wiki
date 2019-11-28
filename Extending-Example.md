@@ -126,8 +126,9 @@ export class MyHandler extends addBasics(RequestHandler) {
 * Next build the server with `yarn build`.
 * If everything succeeds you can start the server with `yarn start path/to/config.json`.
 * You can now access the server, for example try http://localhost:8080/v1/guessfavoritenumber?123
+
 ## Using docker
-* A minimal docker file, that will copy the build example server from the same folder:
+* Create a file named 'Dockerfile', see an example below, that will copy the build example server from the same folder:
 ```
 ARG NODEVERSION=12
 FROM node:${NODEVERSION}
@@ -142,3 +143,12 @@ USER node
 WORKDIR /usr/node
 ENTRYPOINT ["node", "dist/index.js"]
 ```
+* To build and start it follow the [Setup](Setup)
+
+## Using docker-compose
+Assuming you are running a Validana Processor/Node with docker-compose:
+* Shutdown the Processor/Node (See the setup of the processor/node for how.)
+* Create a Dockerfile (see above)
+* Modify the docker-compose file and change services.server.build.context to this folder. You may need to move the docker-compose file to a parent folder/this folder.
+  * Alternately remove the services.server entirely, change services.database.expose to services.database.ports and change "5432" to "5432:5432". In this case build, start and stop the Validana Server separately using the docker [Setup](Setup#setup-server-using-docker).
+* Start the Processor/Node (See the setup of the processor/node for how.)
