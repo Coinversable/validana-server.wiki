@@ -185,3 +185,14 @@ Example request:
     "createTs": 1519636250
 }
 ```
+
+### Get metrics:
+Description: Get metrics collected by the server. Only available if METRICSINTERVAL and METRICSTOKEN are defined in the config.
+
+Type: metrics
+
+Request data: (object):
+* format (string): The format to receive the metrics in. Build-in formats are 'json' and 'prometheus'.
+* token (string): Must match the token provided in the config.
+
+Response data: Depends on requested format.
