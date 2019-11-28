@@ -20,10 +20,12 @@
 * The first time use `docker run --name vserver -d vserver`.
 * Subsequent times use `docker start vserver`.
 * Log can be viewed using `docker logs vserver`.
+* Using default settings you can now for example request all contracts at: http://localhost:8080/v1/contracts
 
 ### Start server standalone:
 * Run `npm start path/to/config.json` (From the folder the server is downloaded to.)
   * Everything will be logged to the standard output, most notably watch the first few seconds to see if there are problems with the setup.
+* Using default settings you can now for example request all contracts at: http://localhost:8080/v1/contracts
 
 ## Shutdown:
 ### Shutdown server using docker:
