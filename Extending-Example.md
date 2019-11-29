@@ -101,7 +101,7 @@ export class MyHandler extends addBasics(RequestHandler) {
 	}
 
 	//If you added the example contracts from: https://github.com/Coinversable/validana-processor/wiki/Example-Smart-Contracts
-	protected async objectsRequest(data: string, message: Message): Promise<string> {
+	protected async objectsRequest(data: string, message: Message): Promise<any[]> {
 		if (typeof data !== "string") {
 			return Promise.reject("Invalid owner.");
 		}
