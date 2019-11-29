@@ -62,7 +62,7 @@ start(myApiVersions);
 
 * Create a file 'src/myhandler.ts'. This will contain all requests you can make to the api.
 ```
-import { addBasics, RequestHandler, Database, Message, Config, Crypto } from "@coinversable/validana-server";
+import { addBasics, RequestHandler, Database, Message, Config } from "@coinversable/validana-server";
 
 //Create a custom class that extends RequestHandler. We use addBasics() to add all build-in api queries.
 export class MyHandler extends addBasics(RequestHandler) {
@@ -75,7 +75,7 @@ export class MyHandler extends addBasics(RequestHandler) {
 		//The function itself will receive 2 arguments: The data that came with the request,
 		// and an object containing information about the request and response.
 		this.addMessageHandler("guessfavoritenumber", this.guessFavoriteNumber);
-		this.addMessageHandler("gettransaction", this.transactionSender);
+		this.addMessageHandler("getobjects", this.objectsRequest);
 	}
 
 	protected async guessFavoriteNumber(data: number): Promise<string> {
@@ -100,20 +100,20 @@ export class MyHandler extends addBasics(RequestHandler) {
 		}
 	}
 
-	protected async transactionSender(data: string, message: Message): Promise<string> {
-		if (typeof data !== "string" || !Crypto.isHex(data)) {
-			return Promise.reject("Invalid transaction id.");
+	//If you added the example contracts from: https://github.com/Coinversable/validana-processor/wiki/Example-Smart-Contracts
+	protected async objectsRequest(data: string, message: Message): Promise<string> {
+		if (typeof data !== "string") {
+			return Promise.reject("Invalid owner.");
 		}
 
-		const transactionId = Crypto.hexToBinary(data);
 		//Do a parameterized database query.
-		const dbResult = await Database.get().query("SELECT sender FROM basics.transactions WHERE transaction_id = $1;", [transactionId]);
+		const dbResult = await Database.get().query("SELECT * FROM objects WHERE owner = $1;", [data]);
 		if (dbResult.rows.length === 0) {
 			//We can use the message to overwrite the default status code.
 			message.statusCode = 404;
-			return Promise.reject("Transaction not found.");
+			return Promise.reject("No objects found for this owner.");
 		} else {
-			return dbResult.rows[0].sender;
+			return dbResult.rows;
 		}
 	}
 }
