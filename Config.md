@@ -31,7 +31,7 @@ For all variables you can choose to replace them with an environment variable in
 {
 	"VSERVER_LOGLEVEL": 0,
 	"VSERVER_LOGFORMAT": "$color$timestamp: $message: $error",
-        "VSERVER_WORKERS": 1,
+	"VSERVER_WORKERS": 1,
 	"VSERVER_WSPORT": 8080,
 	"VSERVER_HTTPPORT": 8080,
 	"VSERVER_TIMEOUT": 60,
@@ -43,11 +43,11 @@ For all variables you can choose to replace them with an environment variable in
 	"VSERVER_DBMAXCONNECTIONS": 10,
 	"VSERVER_MAXMEMORY": 256,
 	"VSERVER_TLS": false,
-	"VSERVER_KEYPATH": ""
+	"VSERVER_KEYPATH": "",
 	"VSERVER_CERTPATH": "",
-        "VSERVER_CACHING": true,
-        "VSERVER_MAXPAYLOADSIZE": 1000000,
-        "VSERVER_METRICSINTERVAL": 0,
-        "VSERVER_METRICSTOKEN": ""
+	"VSERVER_CACHING": true,
+	"VSERVER_MAXPAYLOADSIZE": 1000000,
+	"VSERVER_METRICSINTERVAL": 0,
+	"VSERVER_METRICSTOKEN": ""
 }
 ```
