@@ -1,11 +1,13 @@
 ## Setup:
+* For a quick test setup docker-compose is properly easiest, however Windows Home does not support docker.
+
 ### Setup server with database using docker-compose:
 * (processor) See the [Validana Processor](https://github.com/Coinversable/validana-processor/wiki/Setup) for instructions.
 * (non-processor) See the [Validana Node](https://github.com/Coinversable/validana-node/wiki/Setup) for instructions.
 
 ### Setup server using docker:
 * Setup the [Validana Node](https://github.com/Coinversable/validana-node/wiki/Setup) or [Validana Processor](https://github.com/Coinversable/validana-processor/wiki/Setup).
-* Download and install docker ([Windows](https://download.docker.com/win/stable/Docker%20for%20Windows%20Installer.exe), [Mac](https://download.docker.com/mac/stable/Docker.dmg), [Linux](https://docs.docker.com/install/#supported-platforms), you can ignore the popup asking you to create an account).
+* Download and install docker ([Windows Pro/Education](https://download.docker.com/win/stable/Docker%20for%20Windows%20Installer.exe), [Mac](https://download.docker.com/mac/stable/Docker.dmg), [Linux](https://docs.docker.com/install/#supported-platforms), you can ignore the popup asking you to create an account).
 * Download the [Dockerfile](https://raw.githubusercontent.com/Coinversable/validana-server/master/Dockerfile) file.
 * Fill in the variables in the docker file. (Alternately you can provide them when starting the docker using `-e VARNAME=VALUE` flags.) See [Config](Config) for what everything does.
   * If you are running a test environment you properly want to set VSERVER_CACHING to false.
