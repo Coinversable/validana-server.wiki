@@ -151,9 +151,9 @@ Request data (object):
   * The signature: Should be an elliptic curve signature (using the secp256k1 curve) of the sha256 of the sha256 hash (yes, twice) of the above listed data except for the total length, prefixed with a unique string, in this case: (utf8): example, (hex): `6578616d706c65`. The signature should be formatted as 32 bytes r followed by 32 bytes s.
   * The publicKey: ECDSA public key in compressed form (33 bytes).
 * createTs (number | undefined): A timestamp at which this transaction was created (Unix timestamp in milliseconds). It is used to determine the order transactions are processed in.
-* wait (boolean | undefined): Whether to wait till the transaction is processed before returning. If set to true a 200 or 422 status code will be returned depending on success. Otherwise a 202 status code is returned.
+* wait (boolean | undefined): Whether to wait till the transaction is processed before returning. If set to true a 200 or 422 status code will be returned depending on success, as well as returning the processed transaction. Otherwise a 202 status code is returned.
 
-Response data: None
+Response data: None or same as get transaction if wait is set to true.
 
 Example transaction:
 * transaction version: 1
