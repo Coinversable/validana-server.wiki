@@ -32,6 +32,7 @@ Object containing information about an incoming api request and the response to 
 * async **query**(query: string, params: Array): { rowCount: number, rows: Array }: Run a parameterized query against the database.
 * async getConnection(): Get a single connection from the pool of database connections. Can be used if you want to execute multiple statements from the same connection, for example when using begin-commit. Must be release()d afterwards.
 * async getDedicatedConnection(): Get a single connection, separate from the pool. Can be used for long lived connections without exhausting the connection pool.
+* async notify(type: string, data): Send a message to all other server threats (subscribe with ServerEventEmitter.get("notification").subscribe()).
 * on("setup", listener: Function): Provide a function that will be called once the database is setup.
 * on("destroy", listener: Function): Provide a function that will be called when the database shutdowns.
 
@@ -48,7 +49,7 @@ Object containing information about an incoming api request and the response to 
 
 ## ServerCache
 A simple object for caching. Note that each worker uses its own cache, for more advanced caching solutions use something like Memcached or Redis. Can easily be turned off with VSERVER_CACHING config option.
-* static add(key: string, update: function, duration?: number): Add a new key to the cache. The function will be called to update the cache once its duration (in seconds) expired. Defaults to 5 minutes.
+* static add(key: string, update: function, duration?: number, override?: boolean): Add a new key to the cache (if override then override if exists). The function will be called to update the cache once its duration (in seconds) expired. Defaults to 5 minutes.
 * static has(key): boolean
 * static async get(key): Get a value from the cache. Will throw if it does not exist or if the function for updating the cache throws.
 * static invalidate(key, newValue?): Immediately expire the cache. Optionally update the cache instead with a new value.
@@ -56,7 +57,8 @@ A simple object for caching. Note that each worker uses its own cache, for more 
 * static delete(key)
 * static create(name, clearFrequency: number): Returns the cache object with the given name, creating it if it does not exist. Every clearfrequency (in seconds) it will remove any expired keys.
 * add, has, get, invalidate, invalidateAll, delete: Same as static version.
-* addAll(function, duration?): Add a function that will be used for any non-existent keys to automatically add them to the cache when requested. The function will receive the key name as the first argument.
+* addAll(function, duration?, override?): Add a function (if override then override if exists) that will be used for any non-existent keys to automatically add them to the cache when requested. The function will receive the key name as the first argument.
+* getMultiple(keys): Get multiple keys at once. To make this possible addAll should be called with a function that accepts a list of keys and returns them in the same order as requested.
 * deleteExpired(): Delete all expired keys from the cache.
 * deleteAll(): Remove all keys from the cache, as well as the function from addAll.
 
